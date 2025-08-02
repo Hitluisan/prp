@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+    }
+    .tienda-layout {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 250px 1fr;
+      gap: 1rem;
+      padding: 1rem;
+      min-height: 100vh;
+    }
+    .tienda-header {
+      grid-area: header;
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    .filtros {
+      grid-area: sidebar;
+      background: #ecf0f1;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .productos-grid {
+      grid-area: main;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .producto {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .producto:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .producto img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+    .destacado {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: #f39c12;
+      color: white;
+      font-weight: bold;
+    }
+    .tienda-footer {
+      grid-area: footer;
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    @media (max-width: 992px) {
+      .productos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .tienda-layout {
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+      .productos-grid {
+        grid-template-columns: 1fr;
+      }
+      .destacado {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tienda-layout">
+    <header class="tienda-header">🛍️ Mi Tienda Online</header>
+
+    <aside class="filtros">
+      <h3>Filtros</h3>
+      <p><strong>Categorías</strong></p>
+      <ul>
+        <li>Electrónica</li>
+        <li>Ropa</li>
+        <li>Hogar</li>
+        <li>Juguetes</li>
+      </ul>
+    </aside>
+
+    <main class="productos-grid">
+      <!-- 👇 AQUÍ PONES TU IMAGEN DESTACADA -->
+      <div class="producto destacado">
+        <img src="https://www.alkosto.com/medias/027242925205-001-750Wx750H?context=bWFzdGVyfGltYWdlc3wxMTEyNnxpbWFnZS93ZWJwfGFEZGxMMmcyTXk4eE5ETTFNRFE0TkRjek16azRNaTh3TWpjeU5ESTVNalV5TURWZk1EQXhYemMxTUZkNE56VXdTQXw4OGE0Yzg0MjhlNzlkOGEwNWMzNDdkM2ExM2I0ZjMzNjA4ZDA3NWRmNTEzYzI4YTMyN2VjYmE4ZjQ1ZmZmMzgz" alt="Producto Destacado">
+        <h3>🌟 Producto Destacado</h3>
+        <p>$120</p>
+      </div>
+
+      <!-- 👇 AQUÍ VAS AGREGANDO TUS PRODUCTOS -->
+      <div class="producto">
+        <img src="https://publicitarcomco.b-cdn.net/wp-content/uploads/2023/03/AUDIFONOS-BLUETOOTH-BIG-DISPLAY-1.jpg" alt="Producto 1">
+        <h3>Producto 1</h3>
+        <p>$25</p>
+      </div>
+
+      <div class="producto">
+        <img src="https://cdnx.jumpseller.com/tienda-gamer-medellin/image/31619392/resize/610/610?1675734080" alt="Producto 2">
+        <h3>Producto 2</h3>
+        <p>$30</p>
+      </div>
+
+      <div class="producto">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQlWFrlJVdAwDJGjpUuQj2I1H9ngJc68hFeQ&s" alt="Producto 3">
+        <h3>Producto 3</h3>
+        <p>$45</p>
+      </div>
+
+      <div class="producto">
+        <img src="https://micompra.com.co/cdn/shop/files/PLAasdvNTILLA_c34d16ee-7fa2-4c00-84f4-bc79547e9eb1_800x.png?v=1750864617" alt="Producto 4">
+        <h3>Producto 4</h3>
+        <p>$60</p>
+      </div>
+    </main>
+
+    <footer class="tienda-footer">© 2025 Mi Tienda - Todos los derechos reservados</footer>
+  </div>
+</body>
+</html>
